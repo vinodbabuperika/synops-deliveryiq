@@ -1,0 +1,312 @@
+[
+  {
+    "phase": "Mobilisation",
+    "task": "Project kick-off and team onboarding",
+    "deliverable": "Kick-off deck + RACI",
+    "owner": "Delivery Lead",
+    "start": "2026-03-01",
+    "end": "2026-03-07",
+    "status": "Complete",
+    "pct": "100%"
+  },
+  {
+    "phase": "Mobilisation",
+    "task": "Source documents review (SOP v13.0, Exceptions v1.3, ERP data)",
+    "deliverable": "Context document",
+    "owner": "Solution Architect",
+    "start": "2026-03-01",
+    "end": "2026-03-10",
+    "status": "Complete",
+    "pct": "100%"
+  },
+  {
+    "phase": "Mobilisation",
+    "task": "Stakeholder map and governance setup",
+    "deliverable": "Stakeholder register",
+    "owner": "PM",
+    "start": "2026-03-05",
+    "end": "2026-03-14",
+    "status": "Complete",
+    "pct": "100%"
+  },
+  {
+    "phase": "Mobilisation",
+    "task": "Environment provisioning (DEV, QA, UAT, PROD) \u2014 AWS EKS",
+    "deliverable": "Environments ready",
+    "owner": "DevOps",
+    "start": "2026-03-10",
+    "end": "2026-03-21",
+    "status": "Complete",
+    "pct": "100%"
+  },
+  {
+    "phase": "Fit-Gap & Design",
+    "task": "Fit-Gap Analysis (38 items, Accenture Procurement PTP)",
+    "deliverable": "Fit-Gap report (38 items)",
+    "owner": "Business Analyst",
+    "start": "2026-03-22",
+    "end": "2026-04-04",
+    "status": "Complete",
+    "pct": "100%"
+  },
+  {
+    "phase": "Fit-Gap & Design",
+    "task": "FDD authoring \u2014 all 76 sections (Accenture Procurement)",
+    "deliverable": "FDD v1.0 signed off",
+    "owner": "Solution Architect",
+    "start": "2026-03-22",
+    "end": "2026-04-11",
+    "status": "Complete",
+    "pct": "100%"
+  },
+  {
+    "phase": "Fit-Gap & Design",
+    "task": "TDD authoring \u2014 SynOps 2.0 v1.0",
+    "deliverable": "TDD v1.0 signed off",
+    "owner": "Technical Architect",
+    "start": "2026-03-22",
+    "end": "2026-04-11",
+    "status": "Complete",
+    "pct": "100%"
+  },
+  {
+    "phase": "Fit-Gap & Design",
+    "task": "Interface design \u2014 16 interfaces, 488 fields from Interface_requirement-PTP.xlsx",
+    "deliverable": "Interface spec complete",
+    "owner": "Integration Lead",
+    "start": "2026-03-29",
+    "end": "2026-04-18",
+    "status": "Complete",
+    "pct": "100%"
+  },
+  {
+    "phase": "Fit-Gap & Design",
+    "task": "Configuration Workbook \u2014 CC 3003, queues, doc types, validations",
+    "deliverable": "Config Workbook v1.0",
+    "owner": "Business Analyst",
+    "start": "2026-04-01",
+    "end": "2026-04-18",
+    "status": "In Progress",
+    "pct": "75%"
+  },
+  {
+    "phase": "Fit-Gap & Design",
+    "task": "DoA (Delegation of Authority) matrix with client",
+    "deliverable": "DoA matrix signed",
+    "owner": "Client PM",
+    "start": "2026-04-05",
+    "end": "2026-04-25",
+    "status": "In Progress",
+    "pct": "50%"
+  },
+  {
+    "phase": "Fit-Gap & Design",
+    "task": "Discovery questionnaire completion with Accenture Procurement",
+    "deliverable": "Questionnaire complete",
+    "owner": "Business Analyst",
+    "start": "2026-04-01",
+    "end": "2026-04-25",
+    "status": "In Progress",
+    "pct": "60%"
+  },
+  {
+    "phase": "Build & Configure",
+    "task": "AIRMI mailbox provisioning (ap.invoices, ap.urgent)",
+    "deliverable": "Mailboxes live in DEV",
+    "owner": "IT",
+    "start": "2026-04-14",
+    "end": "2026-04-25",
+    "status": "Not Started",
+    "pct": "0%"
+  },
+  {
+    "phase": "Build & Configure",
+    "task": "IDVS configuration \u2014 CC 3003, extraction rules, tax codes I4/I0/S5/V0",
+    "deliverable": "IDVS configured",
+    "owner": "Technical Lead",
+    "start": "2026-04-14",
+    "end": "2026-05-02",
+    "status": "Not Started",
+    "pct": "0%"
+  },
+  {
+    "phase": "Build & Configure",
+    "task": "AAP queue setup \u2014 PO, Non-PO, Exception, Urgent, Credit queues",
+    "deliverable": "Queues configured in DEV",
+    "owner": "Business Analyst",
+    "start": "2026-04-21",
+    "end": "2026-05-02",
+    "status": "Not Started",
+    "pct": "0%"
+  },
+  {
+    "phase": "Build & Configure",
+    "task": "Exception handling rules \u2014 all 17 categories, 72-hour SLAs (ISF)",
+    "deliverable": "Exception rules active",
+    "owner": "Technical Lead",
+    "start": "2026-04-21",
+    "end": "2026-05-09",
+    "status": "Not Started",
+    "pct": "0%"
+  },
+  {
+    "phase": "Build & Configure",
+    "task": "Integration Hub \u2014 all 15 interfaces configured and tested (SAP CC 3003)",
+    "deliverable": "IH connections verified",
+    "owner": "Integration Lead",
+    "start": "2026-04-28",
+    "end": "2026-05-16",
+    "status": "Not Started",
+    "pct": "0%"
+  },
+  {
+    "phase": "Build & Configure",
+    "task": "GL Advisor \u2014 12-month historical data loaded, model trained",
+    "deliverable": "GL Advisor accuracy >85%",
+    "owner": "Technical Lead",
+    "start": "2026-04-28",
+    "end": "2026-05-16",
+    "status": "Not Started",
+    "pct": "0%"
+  },
+  {
+    "phase": "Build & Configure",
+    "task": "Email notification templates (INV_RECV_01, INV_REJ_01, exception R01-R07)",
+    "deliverable": "Templates reviewed & live",
+    "owner": "Business Analyst",
+    "start": "2026-05-05",
+    "end": "2026-05-16",
+    "status": "Not Started",
+    "pct": "0%"
+  },
+  {
+    "phase": "Build & Configure",
+    "task": "User setup \u2014 11 AP processors, SSO, MFA, RBAC",
+    "owner": "IT",
+    "deliverable": "All users provisioned",
+    "start": "2026-05-12",
+    "end": "2026-05-23",
+    "status": "Not Started",
+    "pct": "0%"
+  },
+  {
+    "phase": "SIT",
+    "task": "SIT preparation \u2014 test data setup, SAP DEV access, SIT plan sign-off",
+    "deliverable": "SIT Plan signed off",
+    "owner": "QA Lead",
+    "start": "2026-05-19",
+    "end": "2026-05-23",
+    "status": "Not Started",
+    "pct": "0%"
+  },
+  {
+    "phase": "SIT",
+    "task": "SIT execution \u2014 all 21 scripts (13 P1, 8 P2)",
+    "deliverable": "SIT report",
+    "owner": "QA Lead",
+    "start": "2026-05-26",
+    "end": "2026-06-13",
+    "status": "Not Started",
+    "pct": "0%"
+  },
+  {
+    "phase": "SIT",
+    "task": "SIT defect fix and retest cycle",
+    "deliverable": "0 open P1 defects",
+    "owner": "Technical Lead",
+    "start": "2026-06-09",
+    "end": "2026-06-20",
+    "status": "Not Started",
+    "pct": "0%"
+  },
+  {
+    "phase": "SIT",
+    "task": "Interface SIT \u2014 all 15 interfaces validated end-to-end",
+    "deliverable": "Interface SIT complete",
+    "owner": "Integration Lead",
+    "start": "2026-06-02",
+    "end": "2026-06-20",
+    "status": "Not Started",
+    "pct": "0%"
+  },
+  {
+    "phase": "UAT",
+    "task": "UAT preparation \u2014 UAT environment, test data, business user briefing",
+    "deliverable": "UAT ready",
+    "owner": "PM",
+    "start": "2026-06-16",
+    "end": "2026-06-20",
+    "status": "Not Started",
+    "pct": "0%"
+  },
+  {
+    "phase": "UAT",
+    "task": "UAT execution \u2014 14 scripts with Accenture Procurement business users",
+    "deliverable": "UAT report",
+    "owner": "Neville Motafram",
+    "start": "2026-06-23",
+    "end": "2026-07-11",
+    "status": "Not Started",
+    "pct": "0%"
+  },
+  {
+    "phase": "UAT",
+    "task": "UAT defect resolution and retest",
+    "deliverable": "0 open P1 defects",
+    "owner": "Technical Lead",
+    "start": "2026-07-07",
+    "end": "2026-07-18",
+    "status": "Not Started",
+    "pct": "0%"
+  },
+  {
+    "phase": "UAT",
+    "task": "UAT sign-off by Neville Motafram (Process Owner)",
+    "deliverable": "UAT signed off",
+    "owner": "Neville Motafram",
+    "start": "2026-07-18",
+    "end": "2026-07-18",
+    "status": "Not Started",
+    "pct": "0%"
+  },
+  {
+    "phase": "Cutover & Go-Live",
+    "task": "Cutover rehearsal \u2014 full run in PROD-like environment",
+    "deliverable": "Rehearsal complete",
+    "owner": "Delivery Lead",
+    "start": "2026-07-20",
+    "end": "2026-07-24",
+    "status": "Not Started",
+    "pct": "0%"
+  },
+  {
+    "phase": "Cutover & Go-Live",
+    "task": "Go/No-Go decision \u2014 all 40 cutover tasks green",
+    "deliverable": "Go/No-Go decision",
+    "owner": "Delivery Lead",
+    "start": "2026-07-30",
+    "end": "2026-07-30",
+    "status": "Not Started",
+    "pct": "0%"
+  },
+  {
+    "phase": "Cutover & Go-Live",
+    "task": "GO-LIVE \u2014 2026-07-31 \u2014 Accenture Procurement PTP CC 3003",
+    "deliverable": "First live invoice posted",
+    "owner": "AP Team",
+    "start": "2026-07-31",
+    "end": "2026-07-31",
+    "status": "Not Started",
+    "pct": "0%"
+  },
+  {
+    "phase": "Cutover & Go-Live",
+    "task": "Hypercare (D+1 to D+30) \u2014 daily war room, KPI monitoring",
+    "deliverable": "Hypercare exit sign-off",
+    "owner": "Neville Motafram",
+    "start": "2026-08-01",
+    "end": "2026-08-30",
+    "status": "Not Started",
+    "pct": "0%"
+  }
+]

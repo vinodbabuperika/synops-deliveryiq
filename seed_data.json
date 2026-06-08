@@ -1,0 +1,1657 @@
+{
+  "fitGapItems": [
+    {
+      "area": "Receipt & Scanning",
+      "feature": "Urgent & Normal Mailbox Email Ingestion",
+      "status": "Available",
+      "rel": "R1.0",
+      "desc": "AIRMI shared mailbox ingests invoices via NGDI. Normal: ap.invoices@accenture.com, Urgent: ap.urgent@accenture.com. URN assigned on receipt. Volume: ~2,200 docs/month."
+    },
+    {
+      "area": "Receipt & Scanning",
+      "feature": "SFTP Batch File Ingestion",
+      "status": "Available",
+      "rel": "R1.0",
+      "desc": "SFTP drop zone at /incoming/invoices/[company-code]/ for batch invoice files. Auto-picked by NGDI. PDF, DOCX, XLSX, PNG, TIF supported. Max 12MB per file."
+    },
+    {
+      "area": "Receipt & Scanning",
+      "feature": "Auto-Acknowledgement to Sender",
+      "status": "Available",
+      "rel": "R1.0",
+      "desc": "On successful ingestion: auto-email with URN, extracted date/amount. Template: INV_RECV_01. SLA: within 5 minutes. Rejection email with reason code (R01\u2013R07) also automated."
+    },
+    {
+      "area": "Receipt & Scanning",
+      "feature": "Embargo Country Filtering",
+      "status": "Available",
+      "rel": "R1.0",
+      "desc": "Auto-block invoices from Cuba, Iran, North Korea, Syria, Crimea, DNR, LNR per Policy #1254. Alert to Internal Control team. Rejection code R05."
+    },
+    {
+      "area": "Receipt & Scanning",
+      "feature": "Duplicate Detection (ZBB2 equivalent)",
+      "status": "Available",
+      "rel": "R1.0",
+      "desc": "Duplicate check on Invoice Ref + Vendor + [Company Code] combination. Auto-reject duplicates with code R01. Replaces SAP ZBB2 transaction for 1,020 MIRO postings/month."
+    },
+    {
+      "area": "Receipt & Scanning",
+      "feature": "Mailroom Scanning Integration",
+      "status": "Configurable",
+      "rel": "R1.1",
+      "desc": "Physical invoices scanned to PDF (min 300 DPI, colour). SFTP upload to /incoming/mailroom/[company-code]/. TBC if [Company Code] receives physical invoices."
+    },
+    {
+      "area": "Receipt & Scanning",
+      "feature": "My Supplier Portal (MSP) PO Flip",
+      "status": "Configurable",
+      "rel": "R1.1",
+      "desc": "Vendor converts PO to invoice in portal. Applies to Buy Now POs (6xxxxxxxxx). Excludes Ariba 45xxxxxxxxx (decommissioned). Confirm MSP scope with [Client Name]."
+    },
+    {
+      "area": "IDVS \u2014 Digitisation",
+      "feature": "AI Header Data Extraction (>95% accuracy)",
+      "status": "Available",
+      "rel": "R1.0",
+      "desc": "Extracts: Vendor, Invoice Date, Reference, Gross Amount, Tax Amount, Tax Code (I4/I0/S5/V0), PO#, Currency (GBP/USD/EUR). Target >95% accuracy. Uses DFM Received Date if no date on invoice (SOP v13.0)."
+    },
+    {
+      "area": "IDVS \u2014 Digitisation",
+      "feature": "AI Line Data Extraction (>90% accuracy)",
+      "status": "Available",
+      "rel": "R1.0",
+      "desc": "Extracts line items: number, description, quantity, UOM, unit price, line amount. Matched against PO lines from SAP EKPO equivalent. Target >90% accuracy for PO invoices."
+    },
+    {
+      "area": "IDVS \u2014 Digitisation",
+      "feature": "Document Type Auto-Classification",
+      "status": "Available",
+      "rel": "R1.0",
+      "desc": "Classifies: PO Invoice (RE-623/mo), Electronic (ED-1,008/mo), Non-PO (KR-572/mo), Credit Memo (KG-29/mo). >90% confidence: auto-classify. 70-90%: flag for agent. <70%: agent manual."
+    },
+    {
+      "area": "IDVS \u2014 Digitisation",
+      "feature": "PO Number Validation (Buy Now series)",
+      "status": "Available",
+      "rel": "R1.0",
+      "desc": "Validates PO# format: 6xxxxxxxxx (Buy Now) or 76xxxxxxxxx (AU). Auto-rejects 45xxxxxxxxx (Ariba \u2013 decommissioned all countries per SOP v13.0). Exception E1 if missing and amount >GBP 1,000."
+    },
+    {
+      "area": "IDVS \u2014 Digitisation",
+      "feature": "Auto-Approval (Touchless) \u2014 Target 70-80%",
+      "status": "Available",
+      "rel": "R1.0",
+      "desc": "Touchless criteria: confidence >95%, PO balance >0%, no duplicate, within tolerance (\u00b10.5%/\u00b1GBP 50), amount <low-value threshold, vendor not embargoed, tax code valid. Current: 46% touchless."
+    },
+    {
+      "area": "IDVS \u2014 Digitisation",
+      "feature": "Multi-Language Support",
+      "status": "Configurable",
+      "rel": "R1.0",
+      "desc": "Primary: English. Also supports French, German, Spanish, Dutch. Unsupported languages require manual agent extraction. New vendor templates trained in 5 business days (10 sample invoices needed)."
+    },
+    {
+      "area": "IDVS \u2014 Digitisation",
+      "feature": "IDVS Accuracy Reporting (WatchTower)",
+      "status": "Available",
+      "rel": "R1.0",
+      "desc": "Monthly accuracy report: header >95%, line >90%, classification >98%, FPY >80%, reversal rate <3% (current 7.7%). Shared with Neville Motafram (Process Owner). Low-accuracy vendors flagged for retraining."
+    },
+    {
+      "area": "AAP Processing",
+      "feature": "PO 3-Way Match (Invoice \u2194 PO \u2194 GRN)",
+      "status": "Available",
+      "rel": "R1.0",
+      "desc": "Automated 3-way match for 623 RE invoices/month. Standard PO (quantity\u00d7price) and Blanket/Limited PO (value-based). ME2N/ME23N equivalent. GRN grace period configurable (global and supplier level)."
+    },
+    {
+      "area": "AAP Processing",
+      "feature": "Non-PO Invoice GL Coding (Coding Advisor)",
+      "status": "Available",
+      "rel": "R1.0",
+      "desc": "GL Advisor uses 12-month historical data (GL/CC history) to suggest coding for 572 KR invoices/month. GL accounts: 210000 (Trade AP, 93%), 210102 (Intercompany, 7%). Manual override always available."
+    },
+    {
+      "area": "AAP Processing",
+      "feature": "Intercompany Invoice Routing (GL 210102)",
+      "status": "Available",
+      "rel": "R1.0",
+      "desc": "230 intercompany invoices/month (7%). Custom workflow: routes to Finance/Controllership for approval. GL 210102 flagged automatically by IDVS. Requires Controllership workflow sign-off."
+    },
+    {
+      "area": "AAP Processing",
+      "feature": "DoA Approval Routing (Manual & Auto)",
+      "status": "Available",
+      "rel": "R1.0",
+      "desc": "Auto-routing based on Delegation of Authority matrix. Approval tiers by amount. Requestor EID from Accenture Directory/Outlook (per SOP v13.0). N/A entered if requestor not available."
+    },
+    {
+      "area": "AAP Processing",
+      "feature": "Pre-Approved Invoices & Auto-Resolution",
+      "status": "Available",
+      "rel": "R1.0",
+      "desc": "Pre-approved vendor invoices auto-post without agent review. Auto-resolution for approved exceptions. Configurable by vendor, amount, document type."
+    },
+    {
+      "area": "AAP Processing",
+      "feature": "Direct Debit Handling (Method B + ZDDV)",
+      "status": "Available",
+      "rel": "R1.0",
+      "desc": "Direct Debit invoices: Payment Method B selected, terms changed to ZDDV. Some vendors pre-set with direct debit. Part Bank selection from dropdown per SOP v13.0."
+    },
+    {
+      "area": "AAP Processing",
+      "feature": "WHT Confirmation (Nigeria, Saudi Arabia)",
+      "status": "Available",
+      "rel": "R1.0",
+      "desc": "Exception E17: WHT confirmation for Nigeria and Saudi Arabia vendors. Email to requestor for Nature of Expense + WHT handling. Email to Controllership for correct WHT %. Follow-up until confirmation."
+    },
+    {
+      "area": "AAP Processing",
+      "feature": "Monthly PO Closure Activity",
+      "status": "Available",
+      "rel": "R1.0",
+      "desc": "Auto-consolidate PO exceptions list monthly. Sanitize file, check replies, categorize for closure. Email consolidated list to POInquiry@accenture.com. Resale (AU) POs excluded."
+    },
+    {
+      "area": "AAP Processing",
+      "feature": "MR8M/FB08 Reversal Feedback (Real-Time)",
+      "status": "Available",
+      "rel": "R1.0",
+      "desc": "41 MR8M + 38 FB08 reversals/month (7.7% rate, target <3%). SAP reversal event reopens SynOps case within 30 seconds via IF-015. Validation rules adjusted to reduce reversal rate."
+    },
+    {
+      "area": "AAP Processing",
+      "feature": "Payment Terms \u2014 Vendor Master Override",
+      "status": "Available",
+      "rel": "R1.0",
+      "desc": "Payment terms from SAP vendor master always override terms on invoice (SOP v13.0). Dominant terms: PY30 (1,245), PY60 (562), ZN30 (169), PY45 (88). Alternative payee supported."
+    },
+    {
+      "area": "Exception Handling",
+      "feature": "All 17 Exception Categories (SOP v1.3)",
+      "status": "Available",
+      "rel": "R1.0",
+      "desc": "E1: PO# not quoted (>GBP1K), E2: PO Exhausted, E3: PO Insufficient, E4: PO Cancelled/Deleted, E5: PO Line Split, E6: CC Mismatch, E7: Currency Mismatch, E8: Vendor Mismatch, E9: WBS Locked, E10: Incorrect GL, E11: GL-WBS Combo Error, E12: Invalid Cost Centre, E13: Credit Note Ref Missing, E14: Credit Note Ref Not in SAP, E15: PO Not Migrated to Buy Now, E16: PO Line Confirmation, E17: WHT Confirmation."
+    },
+    {
+      "area": "Exception Handling",
+      "feature": "72-Hour SLA with Auto-Escalation",
+      "status": "Available",
+      "rel": "R1.0",
+      "desc": "72-hour SLA for all 17 exception categories. Auto-escalation at 48hr warning, 72hr breach. If no reply after 72 hours: process as Non-PO (most exception types). Credit note: 48-hour SLA. Urgent queue: 4-hour SLA."
+    },
+    {
+      "area": "Exception Handling",
+      "feature": "Exception Email Templates (Auto-Send)",
+      "status": "Available",
+      "rel": "R1.0",
+      "desc": "Auto-email templates for each exception type. Sent to requestor/vendor with reason, required action, resubmission guide. 72-hour follow-up reminder auto-sent. Managed via ISF rules engine."
+    },
+    {
+      "area": "ERP Integration",
+      "feature": "SAP MIRO Posting via Integration Hub",
+      "status": "Available",
+      "rel": "R1.0",
+      "desc": "Replaces manual MIRO transaction for 1,020 postings/month. IH pushes to SAP API. MM document generated (52xxxxxxxx, 10-digit). PO posting every 1 hour, NPO posting every 1 hour."
+    },
+    {
+      "area": "ERP Integration",
+      "feature": "15 Standard Interfaces (SFTP + API)",
+      "status": "Available",
+      "rel": "R1.0",
+      "desc": "Master data: Company Code (1x), Vendor Master (daily), Tax Code (weekly), Bank Details (daily), GL Code (weekly), Cost Centre (weekly), Profit Centre (monthly), WBS (daily), Exchange Rate (daily). Transaction: PO (daily), GRN (daily), Invoice Header (daily), Payment History (daily), PO/NPO Posting (hourly), Feedback (5-min)."
+    },
+    {
+      "area": "ERP Integration",
+      "feature": "F110 Automatic Payment Run (Out of Scope)",
+      "status": "Future Release",
+      "rel": "R2.0",
+      "desc": "SAP-native F110 payment run (892 docs/month) remains out of scope. SynOps provides posting data only. SAP executes payment. Future: payment status visibility via Payment History interface."
+    },
+    {
+      "area": "Reporting & Analytics",
+      "feature": "WatchTower Real-Time Dashboard",
+      "status": "Available",
+      "rel": "R1.0",
+      "desc": "Live KPIs: touchless rate (target 70-80%), reversal rate (target <3%, current 7.7%), queue depth, SLA compliance, agent productivity. Alert if reversal rate >3%. Shared with Neville Motafram."
+    },
+    {
+      "area": "Reporting & Analytics",
+      "feature": "Standard Reports (Daily/Weekly/Monthly)",
+      "status": "Available",
+      "rel": "R1.0",
+      "desc": "Daily Inflow, Open Invoice Status, TAT, QC, FPY, Agent Productivity, Pending Resolution, Pending Approval, Reversed Not Posted, Paid on Time, Overdue Pending, Received After Due Date."
+    },
+    {
+      "area": "Reporting & Analytics",
+      "feature": "Companion AI (Natural Language Query)",
+      "status": "Available",
+      "rel": "R1.0",
+      "desc": "Ask questions in plain English: 'Show all PO invoices pending >48hrs' or 'What is the reversal rate for vendor 309001?'. SQL generation, KB search, real-time SSE streaming. Azure OpenAI GPT-4o."
+    },
+    {
+      "area": "User Management",
+      "feature": "Accenture SSO + MFA (11 Processors)",
+      "status": "Available",
+      "rel": "R1.0",
+      "desc": "11 human AP processors authenticated via Accenture MyID SSO with MFA. Roles: Agent (own queue), TL (team view + allocation), Admin (full), Read-Only (client SMEs). SynOps AP user management."
+    },
+    {
+      "area": "User Management",
+      "feature": "Role-Based Access Control (RBAC)",
+      "status": "Available",
+      "rel": "R1.0",
+      "desc": "Agent: process own queue, cannot approve others. TL: allocate URNs, override agent decisions, escalate to Neville Motafram. Admin: user management, configuration. Read-only for Client SMEs."
+    },
+    {
+      "area": "Gaps / TBC",
+      "feature": "MSP Vendor Portal \u2014 Scope TBC",
+      "status": "Configurable",
+      "rel": "R1.1",
+      "desc": "GAP: MSP scope not confirmed with [Client Name]. If in scope: vendor onboarding plan needed for 424 vendors. PO Flip reduces RE exception rate. Action: confirm with client by UAT D-30."
+    },
+    {
+      "area": "Gaps / TBC",
+      "feature": "Physical Mailroom Scanning \u2014 TBC",
+      "status": "Configurable",
+      "rel": "R1.1",
+      "desc": "GAP: Unknown if [Company Code] receives physical invoices. Most invoices received electronically. Action: confirm with [Client Name] ops team whether mailroom scanning is required."
+    },
+    {
+      "area": "Gaps / TBC",
+      "feature": "Ariba 45xxxxxxxx PO Migration Path",
+      "status": "Future Release",
+      "rel": "R2.0",
+      "desc": "GAP: Ariba POs (45xxxxxxxxx) are fully decommissioned per SOP v13.0. No migration path exists. Any live Ariba POs need manual transfer to Buy Now series before go-live. Confirm no active Ariba POs with client."
+    }
+  ],
+  "cwCC": [
+    {
+      "region": "EMEA",
+      "code": "3003",
+      "country": "UK",
+      "erp": "SAP S/4HANA",
+      "name": "[Client Name] UK",
+      "currency": "GBP",
+      "vat": "GB123456789",
+      "phase": "Phase 1",
+      "status": "In Scope"
+    }
+  ],
+  "cwIngest": {
+    "normalMailbox": "ap.invoices@accenture.com",
+    "urgentMailbox": "ap.urgent@accenture.com",
+    "maxEmailSize": "10MB",
+    "maxPDFSize": "12MB",
+    "acceptedExt": "PDF, DOCX, XLSX, PNG, TIF",
+    "voidExt": ".eml (email files not accepted as invoice source)",
+    "urnPrint": "Yes",
+    "urnFont": "10px",
+    "processWithoutAttachment": "No",
+    "batchFileEnabled": "Yes",
+    "sftp": "Yes",
+    "sftpPath": "/incoming/invoices/[company-code]/",
+    "mailroomPath": "/incoming/mailroom/[company-code]/",
+    "ediEnabled": "No"
+  },
+  "cwDocTypes": [
+    {
+      "code": "RE",
+      "name": "PO Invoice (MIRO)",
+      "desc": "Standard 3-way match PO invoice. Buy Now 6xxxxxxxxx and AU 76xxxxxxxxx series only.",
+      "route": "IDVS \u2192 AAP \u2192 3-way match \u2192 IH \u2192 SAP MIRO",
+      "required": "Yes",
+      "erpDocType": "RE",
+      "touchless": "Yes \u2014 if all criteria met"
+    },
+    {
+      "code": "KR",
+      "name": "Non-PO Invoice",
+      "desc": "Invoice without PO reference. GL coding via Coding Advisor. DoA approval routing.",
+      "route": "IDVS \u2192 AAP \u2192 GL Advisor \u2192 DoA Approval \u2192 IH \u2192 SAP",
+      "required": "Yes",
+      "erpDocType": "KR",
+      "touchless": "No \u2014 requires approval"
+    },
+    {
+      "code": "ED",
+      "name": "Electronic Document (Auto)",
+      "desc": "Structured EDI/XML invoices. Machine-readable. No agent review. Replaces BYN_ES_APPID/FBVB.",
+      "route": "ISF Auto-process \u2192 IH \u2192 SAP FBVB",
+      "required": "Yes",
+      "erpDocType": "ED",
+      "touchless": "Yes \u2014 100% automated"
+    },
+    {
+      "code": "KG",
+      "name": "Credit Memo",
+      "desc": "Credit notes. Requires reference invoice matching. 48-hour SLA.",
+      "route": "IDVS \u2192 AAP \u2192 Credit Match \u2192 IH \u2192 SAP",
+      "required": "Yes",
+      "erpDocType": "KG",
+      "touchless": "Partial \u2014 ref match auto"
+    },
+    {
+      "code": "IC",
+      "name": "Intercompany Invoice",
+      "desc": "Intercompany AP \u2014 GL 210102. Routes to Finance/Controllership approval. 230/month (7%).",
+      "route": "IDVS \u2192 AAP \u2192 Controllership Approval \u2192 IH \u2192 SAP GL 210102",
+      "required": "Yes",
+      "erpDocType": "RE/KR",
+      "touchless": "No \u2014 Controllership approval"
+    },
+    {
+      "code": "DD",
+      "name": "Direct Debit",
+      "desc": "Invoices with payment Method B + ZDDV terms. Part Bank selection required.",
+      "route": "IDVS \u2192 AAP \u2192 Method B + ZDDV \u2192 IH \u2192 SAP",
+      "required": "Yes",
+      "erpDocType": "RE/KR",
+      "touchless": "Partial"
+    },
+    {
+      "code": "WHT",
+      "name": "WHT Invoice (NG/SA)",
+      "desc": "Nigeria and Saudi Arabia vendor invoices requiring WHT confirmation (Exception E17).",
+      "route": "IDVS \u2192 AAP \u2192 E17 WHT Exception \u2192 Controllership \u2192 IH \u2192 SAP",
+      "required": "Yes",
+      "erpDocType": "RE/KR",
+      "touchless": "No \u2014 WHT confirmation required"
+    }
+  ],
+  "cwQueues": [
+    {
+      "name": "PO Invoice Queue",
+      "type": "Standard",
+      "assignTo": "AP Processor",
+      "sla": "24 hours",
+      "priority": "Normal",
+      "autoAssign": "Yes",
+      "capacity": "623/month",
+      "escalateTo": "Team Lead (Neville Motafram)",
+      "desc": "Main queue for RE PO invoices (623/month). 3-way match automated."
+    },
+    {
+      "name": "Non-PO Invoice Queue",
+      "type": "Standard",
+      "assignTo": "AP Processor",
+      "sla": "48 hours",
+      "priority": "Normal",
+      "autoAssign": "Yes",
+      "capacity": "572/month",
+      "escalateTo": "Team Lead",
+      "desc": "KR non-PO invoices requiring GL coding via Coding Advisor and DoA approval."
+    },
+    {
+      "name": "Exception Queue",
+      "type": "Exception",
+      "assignTo": "Exception Specialist",
+      "sla": "72 hours",
+      "priority": "High",
+      "autoAssign": "Yes",
+      "capacity": "~45/month",
+      "escalateTo": "Team Lead",
+      "desc": "All 17 exception categories (E1-E17). 72-hour SLA. Auto-escalation at 48hr warning."
+    },
+    {
+      "name": "Urgent Queue",
+      "type": "Urgent",
+      "assignTo": "Senior AP Processor",
+      "sla": "4 hours",
+      "priority": "Critical",
+      "autoAssign": "No \u2014 manual TL allocation",
+      "capacity": "As required",
+      "escalateTo": "Team Lead (immediate)",
+      "desc": "Priority invoices flagged for 4-hour SLA. Manual allocation by Team Lead."
+    },
+    {
+      "name": "Credit Memo Queue",
+      "type": "Standard",
+      "assignTo": "AP Processor",
+      "sla": "48 hours",
+      "priority": "Normal",
+      "autoAssign": "Yes",
+      "capacity": "29/month (KG)",
+      "escalateTo": "Team Lead",
+      "desc": "Credit notes requiring reference invoice matching. E13/E14 exceptions for missing refs."
+    },
+    {
+      "name": "Intercompany Queue",
+      "type": "Approval",
+      "assignTo": "Finance/Controllership",
+      "sla": "48 hours",
+      "priority": "High",
+      "autoAssign": "Yes \u2014 auto-route on GL 210102",
+      "capacity": "230/month (7%)",
+      "escalateTo": "Finance Director",
+      "desc": "GL 210102 intercompany invoices requiring Controllership approval before posting."
+    },
+    {
+      "name": "Electronic Document Queue",
+      "type": "Auto",
+      "assignTo": "ISF (automated)",
+      "sla": "2 hours",
+      "priority": "Normal",
+      "autoAssign": "Yes \u2014 fully automated",
+      "capacity": "1,008/month (ED)",
+      "escalateTo": "N/A \u2014 auto-process",
+      "desc": "ED doc type \u2014 fully automated via ISF. No agent review. Replaces BYN_ES_APPID FBVB."
+    }
+  ],
+  "cwUsers": [
+    {
+      "group": "AP Processors",
+      "access": "Process invoices, view own queue, manage exceptions, approve within DoA limits. Cannot approve others' invoices.",
+      "count": "11",
+      "env": "PROD + UAT"
+    },
+    {
+      "group": "Team Lead",
+      "access": "All processor rights + full team queue view, URN allocation, agent override, TL dashboard, escalate to Process Owner.",
+      "count": "1 (Neville Motafram)",
+      "env": "PROD + UAT"
+    },
+    {
+      "group": "Process Owner",
+      "access": "Full read access to all queues and KPIs, sign-off on FDD/TDD/UAT, WatchTower access, monthly PO closure.",
+      "count": "1 (Neville Motafram)",
+      "env": "PROD + UAT"
+    },
+    {
+      "group": "Admin",
+      "access": "Full platform access including user management, configuration, report generation.",
+      "count": "2 (Accenture)",
+      "env": "PROD + UAT + DEV"
+    },
+    {
+      "group": "Finance/Controllership",
+      "access": "Approval queue for intercompany (GL 210102) and WHT confirmation (E17). Email-based approval.",
+      "count": "4",
+      "env": "PROD + UAT"
+    },
+    {
+      "group": "Client SME (Read-Only)",
+      "access": "View invoice status, queue depth, KPIs only. Cannot process, allocate, or approve.",
+      "count": "3",
+      "env": "PROD"
+    },
+    {
+      "group": "IT Admin",
+      "access": "Platform maintenance, user provisioning, interface monitoring, environment management.",
+      "count": "2 (Accenture IT)",
+      "env": "ALL"
+    }
+  ],
+  "cwValidations": [
+    {
+      "field": "Vendor",
+      "rule": "Must exist in vendor master (424 vendors, LFA1). New vendor: alert to Vendor Master team.",
+      "type": "Lookup",
+      "status": "Active",
+      "errorMsg": "Vendor not found in master \u2014 alert raised to Vendor Master team"
+    },
+    {
+      "field": "PO Number",
+      "rule": "Must be 10-digit Buy Now (6xxxxxxxxx) or AU (76xxxxxxxxx). Reject 45xxxxxxxxx (Ariba decommissioned).",
+      "type": "Format",
+      "status": "Active",
+      "errorMsg": "Invalid PO series \u2014 Ariba (45xxxxxxxxx) decommissioned. Use Buy Now 6xxxxxxxxx."
+    },
+    {
+      "field": "Invoice Date",
+      "rule": "Must be present. Not future-dated. Not >365 days old. If missing, use DFM Received Date (SOP v13.0).",
+      "type": "Date",
+      "status": "Active",
+      "errorMsg": "Invoice date missing or invalid \u2014 DFM Received Date applied per SOP v13.0"
+    },
+    {
+      "field": "Invoice Reference",
+      "rule": "No special characters or spaces. If missing: format MAI+DDMMYYYY (e.g. MAI06102024) per SOP v13.0.",
+      "type": "Format",
+      "status": "Active",
+      "errorMsg": "No invoice reference \u2014 MAI+date applied automatically per SOP v13.0"
+    },
+    {
+      "field": "Gross Amount",
+      "rule": "Must be >0. Must match sum of line items (\u00b10.5% or \u00b1GBP 50 tolerance). Negative amounts = credit memo.",
+      "type": "Amount",
+      "status": "Active",
+      "errorMsg": "Invoice amount mismatch \u2014 outside \u00b10.5%/\u00b1GBP 50 tolerance"
+    },
+    {
+      "field": "Tax Code",
+      "rule": "Must be valid: I4 (20% standard), I0 (exempt), S5 (5% reduced), V0. Tax amount = Gross \u00d7 tax rate.",
+      "type": "Lookup",
+      "status": "Active",
+      "errorMsg": "Invalid tax code \u2014 must be I4, I0, S5, or V0 for [Company Code]"
+    },
+    {
+      "field": "Company Code",
+      "rule": "Must be 3003. Any other CC raises exception E6 (CC Mismatch).",
+      "type": "Fixed",
+      "status": "Active",
+      "errorMsg": "Company code mismatch \u2014 only [Company Code] in scope. E6 exception raised."
+    },
+    {
+      "field": "Currency",
+      "rule": "GBP (85.8%), USD (13.2%), EUR (1.1%) accepted. Exchange rate from daily TCURR feed. Other currencies \u2192 exception.",
+      "type": "Lookup",
+      "status": "Active",
+      "errorMsg": "Currency not supported for [Company Code] \u2014 GBP, USD, EUR only"
+    },
+    {
+      "field": "Duplicate",
+      "rule": "Same Invoice Ref + Vendor Number + [Company Code] within 30 days = duplicate. Auto-reject R01.",
+      "type": "Duplicate",
+      "status": "Active",
+      "errorMsg": "Duplicate invoice detected \u2014 original URN [xxx] already in process. Rejection R01."
+    },
+    {
+      "field": "Embargo Country",
+      "rule": "Vendor bank country in: Cuba (CU), Iran (IR), North Korea (KP), Syria (SY), Crimea, DNR, LNR. Auto-block.",
+      "type": "Blacklist",
+      "status": "Active",
+      "errorMsg": "Invoice blocked \u2014 vendor country subject to trade restrictions (Policy #1254). Internal Control alerted."
+    },
+    {
+      "field": "GL Account",
+      "rule": "Must be 210000 (Trade AP, 93%) or 210102 (Intercompany AP, 7%). GL Advisor validates and suggests.",
+      "type": "Lookup",
+      "status": "Active",
+      "errorMsg": "GL account invalid \u2014 must be 210000 (Trade AP) or 210102 (Intercompany AP)"
+    },
+    {
+      "field": "PO Balance",
+      "rule": "PO must have >0% balance remaining (ME2N equivalent). 0% = E2 (Exhausted). Letter L = E4 (Deleted).",
+      "type": "Balance",
+      "status": "Active",
+      "errorMsg": "PO balance insufficient \u2014 E2 (exhausted) or E4 (deleted/cancelled) exception raised"
+    }
+  ],
+  "cwNotifications": [
+    {
+      "event": "Invoice Received",
+      "trigger": "Successful ingestion via email/SFTP",
+      "recipient": "Invoice Sender (Vendor)",
+      "channel": "Email",
+      "template": "INV_RECV_01",
+      "active": "Yes",
+      "sla": "Within 5 minutes"
+    },
+    {
+      "event": "Invoice Rejected",
+      "trigger": "Rejection codes R01-R07 triggered",
+      "recipient": "Invoice Sender",
+      "channel": "Email",
+      "template": "INV_REJ_01",
+      "active": "Yes",
+      "sla": "Within 5 minutes"
+    },
+    {
+      "event": "Exception Raised (E1-E17)",
+      "trigger": "Any of 17 exception categories triggered",
+      "recipient": "Requestor / Vendor",
+      "channel": "Email",
+      "template": "EXC_NOTIFY_01",
+      "active": "Yes",
+      "sla": "Within 1 hour"
+    },
+    {
+      "event": "72-Hour SLA Warning",
+      "trigger": "Exception unresolved at 48 hours",
+      "recipient": "Requestor + Team Lead",
+      "channel": "Email",
+      "template": "SLA_WARN_01",
+      "active": "Yes",
+      "sla": "At 48-hour mark"
+    },
+    {
+      "event": "72-Hour SLA Breach",
+      "trigger": "Exception unresolved at 72 hours",
+      "recipient": "Requestor + Process Owner (Neville Motafram)",
+      "channel": "Email",
+      "template": "SLA_BREACH_01",
+      "active": "Yes",
+      "sla": "At 72-hour mark"
+    },
+    {
+      "event": "Approval Request (DoA)",
+      "trigger": "Non-PO invoice routed for approval",
+      "recipient": "Business Approver (EID from Outlook)",
+      "channel": "Email",
+      "template": "APPR_REQ_01",
+      "active": "Yes",
+      "sla": "Within 30 minutes"
+    },
+    {
+      "event": "Invoice Approved",
+      "trigger": "DoA approval received",
+      "recipient": "AP Processor",
+      "channel": "System notification",
+      "template": "N/A",
+      "active": "Yes",
+      "sla": "Real-time"
+    },
+    {
+      "event": "SAP Posting Confirmation",
+      "trigger": "MM document generated (52xxxxxxxx)",
+      "recipient": "AP Processor",
+      "channel": "System notification",
+      "template": "N/A",
+      "active": "Yes",
+      "sla": "Real-time"
+    },
+    {
+      "event": "Reversal Alert (MR8M/FB08)",
+      "trigger": "SAP reversal event received via IF-015",
+      "recipient": "AP Team Lead + Processor",
+      "channel": "Email + System",
+      "template": "REV_ALERT_01",
+      "active": "Yes",
+      "sla": "Within 30 seconds"
+    },
+    {
+      "event": "Reversal Rate Alert (>3%)",
+      "trigger": "WatchTower detects reversal rate >3%",
+      "recipient": "Neville Motafram (Process Owner)",
+      "channel": "Email + WatchTower alert",
+      "template": "KPI_ALERT_01",
+      "active": "Yes",
+      "sla": "Real-time"
+    },
+    {
+      "event": "WHT Confirmation Request (E17)",
+      "trigger": "Nigeria or Saudi Arabia vendor invoice",
+      "recipient": "Requestor + Controllership",
+      "channel": "Email",
+      "template": "WHT_REQ_01",
+      "active": "Yes",
+      "sla": "Within 1 hour"
+    },
+    {
+      "event": "Vendor Not Found Alert",
+      "trigger": "Invoice vendor not in master (424 vendors)",
+      "recipient": "Vendor Master team",
+      "channel": "Email",
+      "template": "VMD_ALERT_01",
+      "active": "Yes",
+      "sla": "Within 30 minutes"
+    },
+    {
+      "event": "Embargo Country Alert",
+      "trigger": "Vendor country in blacklist (Policy #1254)",
+      "recipient": "Internal Control + AP Team Lead",
+      "channel": "Email",
+      "template": "EMBARGO_01",
+      "active": "Yes",
+      "sla": "Immediate"
+    }
+  ],
+  "intData": {},
+  "sit": [
+    {
+      "id": "SIT-001",
+      "module": "PTP",
+      "area": "PO Invoice Processing",
+      "priority": "P1",
+      "desc": "PO Invoice \u2014 Full 3-Way Match Auto-Post",
+      "steps": "1. Send PDF invoice to ap.invoices@accenture.com with Buy Now PO# 6xxxxxxxxx\n2. Verify URN assigned and acknowledgement email received within 5 mins\n3. Confirm IDVS extraction: vendor, date, ref, PO#, gross amount (GBP)\n4. Verify 3-way match: Invoice \u2194 PO (EKKO/EKPO) \u2194 GRN (MSEG)\n5. Confirm touchless auto-post to SAP \u2014 MM document 52xxxxxxxx generated\n6. Verify IH posts to [Company Code] via MIRO equivalent\n7. Check GL 210000 (Trade AP) posted correctly",
+      "expected": "Invoice auto-posted to SAP [Company Code]. MM document 52xxxxxxxx generated. GL 210000 credited. No agent intervention required.",
+      "status": "Not Run",
+      "result": "",
+      "defects": ""
+    },
+    {
+      "id": "SIT-002",
+      "module": "PTP",
+      "area": "PO Invoice Processing",
+      "priority": "P1",
+      "desc": "PO Invoice \u2014 Duplicate Detection (ZBB2 Equivalent)",
+      "steps": "1. Submit PO invoice with same ref + vendor + [Company Code] as existing invoice\n2. Verify duplicate detected before IDVS extraction\n3. Confirm auto-rejection with code R01\n4. Verify rejection email sent to sender with URN of original\n5. Confirm no posting to SAP",
+      "expected": "Duplicate rejected with R01. Rejection email sent. Original invoice unaffected. No SAP posting.",
+      "status": "Not Run",
+      "result": "",
+      "defects": ""
+    },
+    {
+      "id": "SIT-003",
+      "module": "PTP",
+      "area": "PO Invoice Processing",
+      "priority": "P1",
+      "desc": "PO Invoice \u2014 Ariba 45xxxxxxxxx PO Rejection",
+      "steps": "1. Submit invoice with Ariba PO# starting 45xxxxxxxxx\n2. Verify rejection triggered at classification stage\n3. Confirm rejection code R06 applied\n4. Verify rejection email with correct reason sent to sender",
+      "expected": "Invoice rejected with R06. Email states Ariba POs decommissioned, use Buy Now 6xxxxxxxxx series.",
+      "status": "Not Run",
+      "result": "",
+      "defects": ""
+    },
+    {
+      "id": "SIT-004",
+      "module": "PTP",
+      "area": "PO Invoice Processing",
+      "priority": "P1",
+      "desc": "PO Invoice \u2014 Exhausted PO (Exception E2)",
+      "steps": "1. Submit invoice against a PO with 0% balance remaining (ME2N equivalent shows 0.00%)\n2. Verify exception E2 raised: PO Exhausted\n3. Confirm auto-email to requestor requesting alternate PO\n4. Verify 72-hour SLA timer started\n5. After 72 hours with no reply: confirm auto-process as Non-PO\n6. Verify agent exception queue updated",
+      "expected": "Exception E2 raised. Email sent to requestor. After 72hrs: processed as NPO. Queue updated.",
+      "status": "Not Run",
+      "result": "",
+      "defects": ""
+    },
+    {
+      "id": "SIT-005",
+      "module": "PTP",
+      "area": "PO Invoice Processing",
+      "priority": "P1",
+      "desc": "PO Invoice \u2014 Amount Tolerance Check (\u00b10.5% / \u00b1GBP 50)",
+      "steps": "1. Submit invoice with amount +GBP 30 above PO line (within \u00b1GBP 50 tolerance)\n2. Verify invoice auto-posts (within tolerance)\n3. Submit invoice with amount +GBP 100 above PO line (outside tolerance)\n4. Verify E3 (PO Insufficient) exception raised\n5. Confirm agent receives invoice for review",
+      "expected": "Within tolerance: auto-post. Outside tolerance: E3 exception, agent review required.",
+      "status": "Not Run",
+      "result": "",
+      "defects": ""
+    },
+    {
+      "id": "SIT-006",
+      "module": "PTP",
+      "area": "Non-PO Invoice Processing",
+      "priority": "P1",
+      "desc": "Non-PO Invoice \u2014 GL Coding Advisor + DoA Approval",
+      "steps": "1. Submit KR invoice with no PO reference (572/month volume)\n2. Verify IDVS classifies as Non-PO (KR)\n3. Confirm Coding Advisor suggests GL account based on 12-month history\n4. Verify GL 210000 suggested for standard NPO\n5. Confirm DoA approval routing triggered based on invoice amount\n6. Approver receives email notification with EID from Accenture directory\n7. Approver approves \u2192 verify NPO posted to SAP every 1 hour",
+      "expected": "KR invoice GL-coded via Coding Advisor. DoA approval received. Posted to SAP [Company Code] via NPO Posting interface.",
+      "status": "Not Run",
+      "result": "",
+      "defects": ""
+    },
+    {
+      "id": "SIT-007",
+      "module": "PTP",
+      "area": "Non-PO Invoice Processing",
+      "priority": "P1",
+      "desc": "Non-PO Invoice \u2014 Intercompany (GL 210102)",
+      "steps": "1. Submit NPO invoice for intercompany vendor (GL 210102 applicable)\n2. Verify IDVS flags as intercompany\n3. Confirm routing to Finance/Controllership approval workflow\n4. Verify GL 210102 (Intercompany AP) suggested by Coding Advisor\n5. Controllership approves \u2192 posted to SAP\n6. Verify ~230 such invoices/month capacity handled",
+      "expected": "Intercompany invoice routed to Controllership. GL 210102 posted. Separate workflow from standard NPO.",
+      "status": "Not Run",
+      "result": "",
+      "defects": ""
+    },
+    {
+      "id": "SIT-008",
+      "module": "PTP",
+      "area": "Invoice Ingestion",
+      "priority": "P1",
+      "desc": "Email Ingestion \u2014 URN Assignment & Acknowledgement",
+      "steps": "1. Send valid PDF invoice to ap.invoices@accenture.com\n2. Verify URN assigned within 30 seconds\n3. Confirm acknowledgement email received within 5 minutes (template INV_RECV_01)\n4. Verify email contains: URN, extracted date, amount, next steps\n5. Check URN printed on document (10px font)\n6. Confirm document appears in IDVS queue",
+      "expected": "URN assigned. Ack email sent within 5 mins with URN ref. Document in IDVS queue.",
+      "status": "Not Run",
+      "result": "",
+      "defects": ""
+    },
+    {
+      "id": "SIT-009",
+      "module": "PTP",
+      "area": "Invoice Ingestion",
+      "priority": "P1",
+      "desc": "Embargo Country Filtering \u2014 Block & Alert",
+      "steps": "1. Submit invoice from vendor with bank country = Iran (IR)\n2. Verify embargo filter triggers before processing\n3. Confirm invoice blocked with code R05\n4. Verify Internal Control team receives alert notification\n5. Confirm no processing or posting occurs\n6. Test all 7 embargo territories: Cuba, Iran, North Korea, Syria, Crimea, DNR, LNR",
+      "expected": "Invoice blocked with R05. Internal Control alerted. No SAP posting. All 7 embargo territories block correctly.",
+      "status": "Not Run",
+      "result": "",
+      "defects": ""
+    },
+    {
+      "id": "SIT-010",
+      "module": "PTP",
+      "area": "Credit Memo Processing",
+      "priority": "P1",
+      "desc": "Credit Memo \u2014 Reference Invoice Match (KG)",
+      "steps": "1. Submit credit note with reference invoice number\n2. Verify IDVS classifies as Credit Memo (KG, 29/month)\n3. Confirm reference invoice found in system\n4. Verify credit memo posted against original invoice\n5. Test credit memo WITHOUT reference: E13 exception raised\n6. Verify 48-hour SLA applied for credit note exceptions",
+      "expected": "Credit memo with ref: posted against original. Without ref: E13 raised. 48-hour SLA applied.",
+      "status": "Not Run",
+      "result": "",
+      "defects": ""
+    },
+    {
+      "id": "SIT-011",
+      "module": "PTP",
+      "area": "Interface \u2014 ERP\u2192AAP",
+      "priority": "P1",
+      "desc": "Vendor Master Interface (IF-002) \u2014 Daily Feed",
+      "steps": "1. Trigger daily Vendor Master feed (VMD_ERP_YYYYMMDD_HHMMSS.csv)\n2. Verify all 424 vendors loaded with bank details (LFA1/LFB1/LFBK)\n3. Confirm VendorULID = ERPID_VendorNumber_CompanyCode format\n4. Verify payment terms, currency, bank accounts correctly mapped\n5. Test blocked vendor (Status=2): confirm AAP rejects invoices\n6. Test new vendor: IDVS flags alert if vendor not in master",
+      "expected": "424 vendors loaded. ULID format correct. Blocked vendors rejected. New vendor alerts triggered.",
+      "status": "Not Run",
+      "result": "",
+      "defects": ""
+    },
+    {
+      "id": "SIT-012",
+      "module": "PTP",
+      "area": "Interface \u2014 AAP\u2192ERP",
+      "priority": "P1",
+      "desc": "PO Posting Interface (IF-013) \u2014 Hourly to SAP",
+      "steps": "1. Review and approve PO invoice in AAP\n2. Verify PO Posting file generated (PO_POSTING_ERP_YYYYMMDD.csv)\n3. Confirm file sent to SAP via IH within 1 hour\n4. Verify SAP posts MM document (52xxxxxxxx)\n5. Check PO Feedback interface (IF-015) returns: ERPDocumentNumber, FiscalYear, ERPStatus=Posted\n6. Verify feedback received within 5 minutes",
+      "expected": "PO Posting sent hourly. SAP generates MM document. Feedback received within 5 mins confirming Posted status.",
+      "status": "Not Run",
+      "result": "",
+      "defects": ""
+    },
+    {
+      "id": "SIT-013",
+      "module": "PTP",
+      "area": "Interface \u2014 AAP\u2192ERP",
+      "priority": "P1",
+      "desc": "NPO Posting Interface (IF-014) \u2014 Hourly to SAP",
+      "steps": "1. Approve NPO invoice in AAP after GL coding\n2. Verify NPO Posting file generated every 1 hour\n3. Confirm company code 3003, vendor ID, GL account, D/C indicator correct\n4. Verify ApproverName populated from DoA workflow\n5. Test ParkInvoice=X flag for parked invoices\n6. Confirm SAP feedback (IF-016) returns posted status",
+      "expected": "NPO Posting hourly. SAP parks or posts per flag. Feedback confirms status. Up to 300 lines per invoice.",
+      "status": "Not Run",
+      "result": "",
+      "defects": ""
+    },
+    {
+      "id": "SIT-014",
+      "module": "PTP",
+      "area": "Exception Handling",
+      "priority": "P2",
+      "desc": "Exception E6 \u2014 Company Code Mismatch",
+      "steps": "1. Submit PO invoice where PO company code \u2260 [Company Code]\n2. Verify exception E6 raised\n3. Confirm auto-email to requestor for alternate PO\n4. Verify 72-hour SLA timer starts\n5. After 72hrs no reply: process as NPO",
+      "expected": "E6 raised. Email to requestor. 72hr SLA. Auto-NPO after 72hrs.",
+      "status": "Not Run",
+      "result": "",
+      "defects": ""
+    },
+    {
+      "id": "SIT-015",
+      "module": "PTP",
+      "area": "Exception Handling",
+      "priority": "P2",
+      "desc": "Exception E7 \u2014 Currency Mismatch",
+      "steps": "1. Submit invoice in EUR where PO currency is GBP\n2. Verify exception E7: Currency Mismatch\n3. Confirm email to requestor for alternate PO\n4. Verify exchange rate interface (IF-009) active for GBP/USD/EUR",
+      "expected": "E7 raised. Requestor emailed. Exchange rate feed verified for 3 currencies.",
+      "status": "Not Run",
+      "result": "",
+      "defects": ""
+    },
+    {
+      "id": "SIT-016",
+      "module": "PTP",
+      "area": "Exception Handling",
+      "priority": "P2",
+      "desc": "WHT Confirmation \u2014 E17 (Nigeria/Saudi Arabia)",
+      "steps": "1. Submit invoice from Nigeria or Saudi Arabia vendor\n2. Verify exception E17: WHT Confirmation required\n3. Confirm email to requestor for Nature of Expense + WHT handling\n4. Confirm email to Controllership for correct WHT %\n5. Verify invoice held until both confirmations received",
+      "expected": "E17 raised for NG/SA vendors. Emails to requestor and Controllership. Invoice held pending WHT confirmation.",
+      "status": "Not Run",
+      "result": "",
+      "defects": ""
+    },
+    {
+      "id": "SIT-017",
+      "module": "PTP",
+      "area": "Reversal Handling",
+      "priority": "P2",
+      "desc": "MR8M/FB08 Reversal \u2014 Real-Time Feedback (IF-015)",
+      "steps": "1. Post invoice to SAP via AAP\n2. Execute MR8M reversal in SAP (or FB08 manual reversal)\n3. Verify SynOps receives reversal event within 30 seconds via IF-015\n4. Confirm SynOps case re-opened automatically\n5. Verify reversal rate counter updates in WatchTower\n6. Test 41 MR8M + 38 FB08 capacity (79/month, 7.7% rate)",
+      "expected": "Reversal received within 30 seconds. SynOps case re-opened. WatchTower reversal rate updated.",
+      "status": "Not Run",
+      "result": "",
+      "defects": ""
+    },
+    {
+      "id": "SIT-018",
+      "module": "PTP",
+      "area": "Multi-Currency",
+      "priority": "P2",
+      "desc": "Multi-Currency Processing \u2014 GBP/USD/EUR",
+      "steps": "1. Submit USD invoice (13.2% of volume) to [Company Code]\n2. Verify exchange rate applied from IF-009 (daily TCURR feed)\n3. Confirm GBP equivalent calculated correctly\n4. Submit EUR invoice (1.1% of volume)\n5. Verify EUR exchange rate applied\n6. Confirm tax code validated against currency (I4/I0/S5/V0)",
+      "expected": "USD and EUR invoices processed with correct exchange rates from daily TCURR feed. Tax codes validated per currency.",
+      "status": "Not Run",
+      "result": "",
+      "defects": ""
+    },
+    {
+      "id": "SIT-019",
+      "module": "PTP",
+      "area": "Payment Processing",
+      "priority": "P2",
+      "desc": "Direct Debit Invoice \u2014 Method B + ZDDV",
+      "steps": "1. Submit invoice marked as Direct Debit\n2. Verify Payment Method B selected in AAP processing form\n3. Confirm payment terms changed to ZDDV\n4. Verify Part Bank selection presents vendor bank accounts\n5. Confirm bank account matches invoice bank details\n6. Test alternative payee selection",
+      "expected": "Method B set. ZDDV terms applied. Part Bank dropdown shows vendor accounts. Alt payee available.",
+      "status": "Not Run",
+      "result": "",
+      "defects": ""
+    },
+    {
+      "id": "SIT-020",
+      "module": "PTP",
+      "area": "Reporting",
+      "priority": "P2",
+      "desc": "WatchTower KPI Dashboard \u2014 Real-Time Metrics",
+      "steps": "1. Process 10+ invoices of mixed types (RE, KR, KG)\n2. Open WatchTower dashboard\n3. Verify touchless rate calculated (target 70-80%)\n4. Verify reversal rate displayed (target <3%, current 7.7%)\n5. Confirm agent productivity metrics update in real-time\n6. Test SLA breach alert: create invoice >24hrs unprocessed\n7. Verify alert triggered and highlighted red in dashboard",
+      "expected": "WatchTower shows live KPIs. Touchless and reversal rates update in real-time. SLA breach alerts trigger correctly.",
+      "status": "Not Run",
+      "result": "",
+      "defects": ""
+    },
+    {
+      "id": "SIT-021",
+      "module": "PTP",
+      "area": "Negative Scenarios",
+      "priority": "P2",
+      "desc": "Poor Quality Scan \u2014 Rejection R03",
+      "steps": "1. Submit very low quality/blurred scanned invoice (below 300 DPI)\n2. Verify IDVS cannot extract mandatory fields\n3. Confirm rejection code R03: Poor scan quality\n4. Verify rejection email sent with resubmission instructions\n5. No URN processing continues after rejection",
+      "expected": "R03 rejection triggered. Email with clear PDF resubmission instruction sent. No partial processing.",
+      "status": "Not Run",
+      "result": "",
+      "defects": ""
+    }
+  ],
+  "uat": [
+    {
+      "id": "UAT-001",
+      "module": "PTP",
+      "area": "End-to-End \u2014 PO Invoice",
+      "priority": "P1",
+      "desc": "Business User: Submit and Track a PO Invoice End-to-End",
+      "steps": "1. Accenture AP Processor sends Buy Now PO invoice to ap.invoices@accenture.com\n2. Receives URN acknowledgement within 5 minutes\n3. Logs into SynOps, sees invoice in My Queue\n4. Reviews IDVS-extracted data: vendor, date, PO#, amount, tax code\n5. Confirms 3-way match green (Invoice \u2194 PO \u2194 GRN)\n6. Clicks Validate & Post\n7. Receives confirmation of SAP MM document number\n8. Verifies payment terms (PY30/PY60) from vendor master applied",
+      "expected": "Full PO invoice lifecycle completed by business user. URN tracked, SAP posted, MM document visible.",
+      "status": "Not Run",
+      "result": "",
+      "defects": ""
+    },
+    {
+      "id": "UAT-002",
+      "module": "PTP",
+      "area": "End-to-End \u2014 Non-PO Invoice",
+      "priority": "P1",
+      "desc": "Business User: Non-PO Invoice with GL Coding and Approval",
+      "steps": "1. AP Processor submits NPO invoice (no PO reference)\n2. Reviews Coding Advisor GL suggestion (GL 210000 or 210102)\n3. Accepts or overrides GL code\n4. System routes to business approver via DoA matrix\n5. Approver receives email and approves in portal\n6. Processor confirms NPO posted to SAP\n7. Business SME verifies posted in SAP [Company Code]",
+      "expected": "NPO coded, approved by correct approver per DoA, posted to SAP. Business approver confirms it matched their expectation.",
+      "status": "Not Run",
+      "result": "",
+      "defects": ""
+    },
+    {
+      "id": "UAT-003",
+      "module": "PTP",
+      "area": "Exception Handling \u2014 User Flow",
+      "priority": "P1",
+      "desc": "AP Processor: Handle PO Exception (E2 \u2014 Exhausted PO)",
+      "steps": "1. Submit invoice against exhausted PO\n2. Exception E2 appears in agent Exception Queue\n3. Processor opens exception, reviews exception reason\n4. Sends exception email to requestor from system\n5. Receives reply with alternate PO\n6. Processor updates PO number and resubmits\n7. Invoice processes successfully",
+      "expected": "Exception managed entirely within SynOps. Requestor communication tracked. Re-submission successful.",
+      "status": "Not Run",
+      "result": "",
+      "defects": ""
+    },
+    {
+      "id": "UAT-004",
+      "module": "PTP",
+      "area": "Team Lead Dashboard",
+      "priority": "P1",
+      "desc": "Team Lead: Queue Management and Agent Allocation",
+      "steps": "1. TL logs in, reviews Team Overview: all 11 agents, queue depth, SLA status\n2. Views Queue Summary: PO (623), Non-PO (572), Credit (29), Exception (~45)\n3. Manually allocates 5 invoices to a specific agent\n4. Verifies auto-allocation working for remaining volume\n5. Reviews reversal rate KPI \u2014 confirms alert if >3%\n6. Escalates aged invoice (>24hrs) to Process Owner Neville Motafram",
+      "expected": "TL can view all queues, allocate workload, see KPIs, and escalate. Reversal rate alert functioning.",
+      "status": "Not Run",
+      "result": "",
+      "defects": ""
+    },
+    {
+      "id": "UAT-005",
+      "module": "PTP",
+      "area": "Duplicate Invoice",
+      "priority": "P1",
+      "desc": "Business User: Verify Duplicate Invoice Rejection",
+      "steps": "1. Submit invoice that has already been processed (same ref + vendor + [Company Code])\n2. Check that duplicate rejection email received with original URN reference\n3. Confirm rejection code R01 in email\n4. Verify original invoice unaffected in system\n5. Business confirms no double-payment risk",
+      "expected": "Duplicate blocked immediately. Clear rejection email with original URN. Business confident no duplicate payments.",
+      "status": "Not Run",
+      "result": "",
+      "defects": ""
+    },
+    {
+      "id": "UAT-006",
+      "module": "PTP",
+      "area": "Credit Memo",
+      "priority": "P1",
+      "desc": "Business User: Credit Memo Processing (KG)",
+      "steps": "1. Submit credit memo with reference invoice number\n2. Verify system finds reference invoice automatically\n3. Processor reviews and approves credit memo matching\n4. Confirms credit posted against correct vendor (GL 210000)\n5. Test credit memo without reference: confirm E13 exception raised\n6. Verify 48-hour SLA (faster than standard 72-hour)",
+      "expected": "Credit memo matched to original invoice. Posted correctly. Without ref: E13 exception with 48hr SLA.",
+      "status": "Not Run",
+      "result": "",
+      "defects": ""
+    },
+    {
+      "id": "UAT-007",
+      "module": "PTP",
+      "area": "Multi-Currency",
+      "priority": "P2",
+      "desc": "Business User: USD and EUR Invoice Processing",
+      "steps": "1. Submit USD invoice from US vendor (13.2% of volume)\n2. Verify exchange rate applied (from daily SAP TCURR feed)\n3. Confirm GBP equivalent shown clearly for approval\n4. Submit EUR invoice (1.1% of volume)\n5. Business approver confirms amounts are accurate\n6. Both invoices post to SAP [Company Code] in correct currency",
+      "expected": "USD and EUR invoices display GBP equivalent using live rates. Business approvers satisfied with currency handling.",
+      "status": "Not Run",
+      "result": "",
+      "defects": ""
+    },
+    {
+      "id": "UAT-008",
+      "module": "PTP",
+      "area": "Companion AI",
+      "priority": "P2",
+      "desc": "Business User: Natural Language Query via Companion AI",
+      "steps": "1. Open Companion AI chat interface\n2. Ask: 'How many PO invoices are pending over 48 hours?'\n3. Ask: 'What is the reversal rate for this week?'\n4. Ask: 'Show me all exceptions for vendor 309001'\n5. Verify answers are accurate vs WatchTower dashboard\n6. Ask: 'What exceptions are approaching SLA breach?'\n7. Business user confirms usefulness for daily operations",
+      "expected": "Companion AI answers accurately in plain English. Responses match WatchTower data. Business users satisfied.",
+      "status": "Not Run",
+      "result": "",
+      "defects": ""
+    },
+    {
+      "id": "UAT-009",
+      "module": "PTP",
+      "area": "Reporting",
+      "priority": "P2",
+      "desc": "Process Owner: Review KPI Dashboard and Reports",
+      "steps": "1. Neville Motafram logs in as Process Owner\n2. Reviews WatchTower: touchless rate (target 70-80%), reversal rate (target <3%)\n3. Downloads Daily Inflow report for [Company Code]\n4. Reviews Agent Productivity report for all 11 processors\n5. Reviews TAT report \u2014 confirms SLA compliance\n6. Confirms FPY (First Pass Yield) report accuracy\n7. Reviews month-over-month trend vs baseline (46% touchless, 7.7% reversal)",
+      "expected": "Process Owner has full visibility. All reports accurate. KPI targets clearly displayed against current performance.",
+      "status": "Not Run",
+      "result": "",
+      "defects": ""
+    },
+    {
+      "id": "UAT-010",
+      "module": "PTP",
+      "area": "Vendor Communication",
+      "priority": "P2",
+      "desc": "Vendor/Supplier: Invoice Submission and Status Tracking",
+      "steps": "1. Vendor submits invoice via email to ap.invoices@accenture.com\n2. Vendor receives URN acknowledgement within 5 minutes\n3. Invoice rejected (test R02: incomplete) \u2014 vendor receives rejection email with clear instructions\n4. Vendor resubmits corrected invoice\n5. Invoice processes successfully \u2014 vendor receives confirmation\n6. Vendor tracks payment date visibility (if MSP in scope)\n7. Vendor support contact details clearly in all email templates",
+      "expected": "Vendor experience smooth. Clear emails at each stage. Rejection reasons actionable. Re-submission works first time.",
+      "status": "Not Run",
+      "result": "",
+      "defects": ""
+    },
+    {
+      "id": "UAT-011",
+      "module": "PTP",
+      "area": "Direct Debit",
+      "priority": "P2",
+      "desc": "Business User: Direct Debit Invoice \u2014 Method B + ZDDV",
+      "steps": "1. Submit invoice marked as Direct Debit\n2. Verify Payment Method B automatically selected\n3. Confirm terms changed to ZDDV in payment tab\n4. Part Bank dropdown shows correct vendor bank accounts\n5. Processor selects matching bank account vs invoice\n6. Confirms posting to SAP with ZDDV payment terms",
+      "expected": "Direct Debit handled correctly. Method B, ZDDV terms, correct bank account. Business confirms payment will execute correctly.",
+      "status": "Not Run",
+      "result": "",
+      "defects": ""
+    },
+    {
+      "id": "UAT-012",
+      "module": "PTP",
+      "area": "WHT \u2014 Nigeria/Saudi",
+      "priority": "P2",
+      "desc": "Business User: WHT Confirmation for Nigeria/Saudi Vendor (E17)",
+      "steps": "1. Submit invoice from Nigerian vendor\n2. Exception E17 raised \u2014 WHT confirmation required\n3. Email sent to requestor for Nature of Expense confirmation\n4. Email sent to Controllership for WHT %\n5. Both reply confirming WHT details\n6. Invoice processed with correct WHT deduction or full payment\n7. Verify WHT posted correctly in SAP",
+      "expected": "E17 exception managed with both requestor and Controllership inputs. WHT applied or waived per Controllership instruction.",
+      "status": "Not Run",
+      "result": "",
+      "defects": ""
+    },
+    {
+      "id": "UAT-013",
+      "module": "PTP",
+      "area": "SSO & Access",
+      "priority": "P1",
+      "desc": "All Users: SSO Login, Role Verification and Access Control",
+      "steps": "1. All 11 AP processors log in via Accenture SSO (MyID) with MFA\n2. Each agent confirms they only see their own queue\n3. TL logs in and confirms team-wide view\n4. Admin user confirms full access including config\n5. Client SME (read-only) confirms cannot process or allocate\n6. Test session timeout \u2014 confirm re-authentication required\n7. Verify MFA challenge on new device",
+      "expected": "All 11 users authenticated via SSO+MFA. RBAC enforced \u2014 each role sees correct scope. Client SME read-only confirmed.",
+      "status": "Not Run",
+      "result": "",
+      "defects": ""
+    },
+    {
+      "id": "UAT-014",
+      "module": "PTP",
+      "area": "Go-Live Readiness",
+      "priority": "P1",
+      "desc": "Process Owner Sign-Off: End-to-End Business Acceptance",
+      "steps": "1. Process all standard invoice types in UAT environment: RE, KR, KG\n2. Verify touchless rate achieves target threshold in UAT\n3. Confirm all 17 exception types handled correctly\n4. Validate all email templates are correctly branded\n5. Confirm vendor master (424 vendors) loaded correctly\n6. Neville Motafram reviews and signs off on all KPIs\n7. Client IT confirms SAP integration stable\n8. Confirm cutover readiness: no outstanding P1 defects",
+      "expected": "Process Owner Neville Motafram formally signs off. All P1 test cases pass. No outstanding P1/P2 defects. Ready for go-live 2026-07-31.",
+      "status": "Not Run",
+      "result": "",
+      "defects": ""
+    }
+  ],
+  "raid": [
+    {
+      "id": "R001",
+      "type": "Risk",
+      "desc": "Reversal rate currently 7.7% (target <3%) \u2014 pre-posting validations must be tuned correctly or high reversal rate continues post go-live",
+      "sev": "High",
+      "raisedBy": "Solution Architect",
+      "raisedDate": "2026-05-28",
+      "resPty": "Technical Lead",
+      "owner": "Neville Motafram",
+      "due": "2026-07-15",
+      "status": "Open",
+      "mit": "Implement all 12 validation rules in Config Workbook. SIT-005 (tolerance check) must pass. Monitor in UAT."
+    },
+    {
+      "id": "R002",
+      "type": "Risk",
+      "desc": "424 vendor master records \u2014 if bank details or payment terms are incorrect, wrong payments could be processed post go-live",
+      "sev": "High",
+      "raisedBy": "Business Analyst",
+      "raisedDate": "2026-05-28",
+      "resPty": "SAP Team",
+      "owner": "IT Lead",
+      "due": "2026-07-10",
+      "status": "Open",
+      "mit": "Full VMD validation in SIT-011. Client to sign off on vendor master extract before cutover D-5."
+    },
+    {
+      "id": "R003",
+      "type": "Risk",
+      "desc": "Intercompany workflow (GL 210102, 230/month) requires Controllership approval \u2014 if Finance team not trained or not available, invoices will queue",
+      "sev": "High",
+      "raisedBy": "Delivery Lead",
+      "raisedDate": "2026-05-28",
+      "resPty": "Finance",
+      "owner": "Finance Director",
+      "due": "2026-07-18",
+      "status": "Open",
+      "mit": "Finance/Controllership included in UAT (UAT-002). Training session scheduled D-10. Escalation path documented."
+    },
+    {
+      "id": "R004",
+      "type": "Risk",
+      "desc": "SAP [Company Code] system access for SFTP/API integration \u2014 any delays in IT security sign-off will impact SIT start",
+      "sev": "High",
+      "raisedBy": "Integration Lead",
+      "raisedDate": "2026-05-28",
+      "resPty": "Accenture IT",
+      "owner": "IT Lead",
+      "due": "2026-05-23",
+      "status": "Open",
+      "mit": "CO-I01/CO-I02 cutover tasks. IT security sign-off (D001) must be resolved before SIT preparation begins."
+    },
+    {
+      "id": "R005",
+      "type": "Risk",
+      "desc": "Touchless rate target 70-80% \u2014 currently 46%. Significant gap. IDVS extraction accuracy must achieve >95% across all 424 vendors",
+      "sev": "Medium",
+      "raisedBy": "Business Analyst",
+      "raisedDate": "2026-05-28",
+      "resPty": "Technical Lead",
+      "owner": "Delivery Lead",
+      "due": "2026-07-18",
+      "status": "Open",
+      "mit": "IDVS vendor template training for key vendors. Coding Advisor 12-month history loaded. Monitor touchless rate in UAT (UAT-006)."
+    },
+    {
+      "id": "R006",
+      "type": "Risk",
+      "desc": "MSP (My Supplier Portal) scope not confirmed \u2014 if confirmed in scope late, vendor onboarding for 424 vendors could delay go-live",
+      "sev": "Medium",
+      "raisedBy": "PM",
+      "raisedDate": "2026-05-28",
+      "resPty": "Client",
+      "owner": "Client PM",
+      "due": "2026-06-14",
+      "status": "Open",
+      "mit": "Decision required by UAT D-30 (2026-06-14). If confirmed: vendor onboarding plan added to project plan. If not: document as R1.1 feature."
+    },
+    {
+      "id": "A001",
+      "type": "Assumption",
+      "desc": "Single company code in scope: [Company Code] (UK) only. All design, interfaces, and validations built for [Company Code].",
+      "sev": "High",
+      "raisedBy": "Solution Architect",
+      "raisedDate": "2026-05-28",
+      "resPty": "Client PM",
+      "owner": "Client PM",
+      "due": "2026-06-01",
+      "status": "Open",
+      "mit": "Client to formally confirm [Company Code] is the only in-scope CC before FDD baseline. Additional CCs = scope change."
+    },
+    {
+      "id": "A002",
+      "type": "Assumption",
+      "desc": "BYN_ES_APPID, SAP_WFRT, 14XX1419 are SYSTEM users \u2014 not human processors. Human count = 11.",
+      "sev": "Medium",
+      "raisedBy": "Business Analyst",
+      "raisedDate": "2026-05-28",
+      "resPty": "Neville Motafram",
+      "owner": "Neville Motafram",
+      "due": "2026-06-01",
+      "status": "Open",
+      "mit": "Confirmed from ERP data analysis ([Company Code], Jan 2026). Client to validate headcount for licensing."
+    },
+    {
+      "id": "A003",
+      "type": "Assumption",
+      "desc": "Ariba PO series 45xxxxxxxxx is fully decommissioned \u2014 no exceptions for any country. MIRO Ariba POs not processed.",
+      "sev": "High",
+      "raisedBy": "Solution Architect",
+      "raisedDate": "2026-05-28",
+      "resPty": "Neville Motafram",
+      "owner": "Client PM",
+      "due": "2026-06-01",
+      "status": "Open",
+      "mit": "Confirmed in SOP v13.0. Client to confirm no live Ariba POs remain before cutover CO-B07."
+    },
+    {
+      "id": "A004",
+      "type": "Assumption",
+      "desc": "Payment terms from SAP vendor master always override terms on invoice. Vendor master is source of truth.",
+      "sev": "Medium",
+      "raisedBy": "Business Analyst",
+      "raisedDate": "2026-05-28",
+      "resPty": "Neville Motafram",
+      "owner": "Neville Motafram",
+      "due": "2026-06-14",
+      "status": "Open",
+      "mit": "Per SOP v13.0. Validated in SIT-019 (payment processing). Business to confirm no exceptions."
+    },
+    {
+      "id": "I001",
+      "type": "Issue",
+      "desc": "Non-PO invoice SOP document (Invoice Processing - Non PO.doc) is DRM-protected \u2014 content not extractable. NPO processing rules need client to provide unlocked version.",
+      "sev": "High",
+      "raisedBy": "Business Analyst",
+      "raisedDate": "2026-05-28",
+      "resPty": "Neville Motafram",
+      "owner": "Client PM",
+      "due": "2026-06-07",
+      "status": "Open",
+      "mit": "Request unlocked NPO SOP from Neville Motafram. Interim: use FDD NPO sections from Accenture standard template."
+    },
+    {
+      "id": "D001",
+      "type": "Dependency",
+      "desc": "IT Security sign-off required for SAP [Company Code] integration (SFTP + API). Without this, interface SIT cannot begin.",
+      "sev": "High",
+      "raisedBy": "PM",
+      "raisedDate": "2026-05-28",
+      "resPty": "Accenture IT",
+      "owner": "IT Lead",
+      "due": "2026-05-16",
+      "status": "Open",
+      "mit": "Escalate to IT Director if not resolved by 2026-05-16. Critical path item for SIT start date."
+    },
+    {
+      "id": "D002",
+      "type": "Dependency",
+      "desc": "SAP vendor master extract (424 vendors, LFA1/LFB1/LFBK) must be provided by SAP Team before SIT-011 can execute.",
+      "sev": "High",
+      "raisedBy": "Integration Lead",
+      "raisedDate": "2026-05-28",
+      "resPty": "SAP Team",
+      "owner": "SAP Lead",
+      "due": "2026-05-23",
+      "status": "Open",
+      "mit": "SAP Team to provide daily VMD extract by SIT D-60. Interface SIT (SIT-011) cannot run without this."
+    },
+    {
+      "id": "D003",
+      "type": "Dependency",
+      "desc": "DoA (Delegation of Authority) matrix must be signed off by [Client Name] before UAT-002 (NPO Approval UAT) can run.",
+      "sev": "Medium",
+      "raisedBy": "Business Analyst",
+      "raisedDate": "2026-05-28",
+      "resPty": "Client PM",
+      "owner": "Neville Motafram",
+      "due": "2026-06-20",
+      "status": "Open",
+      "mit": "DoA workshop scheduled for April 2026. Client sign-off required before UAT starts (2026-06-23)."
+    }
+  ],
+  "cutoverPlan": {
+    "goLiveDate": "2026-07-31",
+    "hypercareDays": 30,
+    "tracks": [
+      {
+        "track": "Track 1 \u2014 Data & Interfaces",
+        "color": "#A100FF",
+        "tasks": [
+          {
+            "id": "CO-D01",
+            "task": "Final Vendor Master load (424 vendors) from SAP LFA1/LFB1/LFBK",
+            "owner": "SAP Team",
+            "timing": "D-5",
+            "status": "Not Started",
+            "risk": "High"
+          },
+          {
+            "id": "CO-D02",
+            "task": "Company Code interface (IF-001) \u2014 [Company Code] one-time upload verified",
+            "owner": "SAP Team",
+            "timing": "D-5",
+            "status": "Not Started",
+            "risk": "High"
+          },
+          {
+            "id": "CO-D03",
+            "task": "GL Code, Cost Centre, Tax Code master data loaded and validated",
+            "owner": "SAP Team",
+            "timing": "D-5",
+            "status": "Not Started",
+            "risk": "Medium"
+          },
+          {
+            "id": "CO-D04",
+            "task": "GL/CC Historical Data (12 months) loaded for Coding Advisor training",
+            "owner": "SAP Team",
+            "timing": "D-5",
+            "status": "Not Started",
+            "risk": "High"
+          },
+          {
+            "id": "CO-D05",
+            "task": "PO Master Data \u2014 2-year history loaded (all open POs 6xxxxxxxxx)",
+            "owner": "SAP Team",
+            "timing": "D-3",
+            "status": "Not Started",
+            "risk": "High"
+          },
+          {
+            "id": "CO-D06",
+            "task": "GRN Data \u2014 all open GRNs loaded for 3-way match",
+            "owner": "SAP Team",
+            "timing": "D-3",
+            "status": "Not Started",
+            "risk": "High"
+          },
+          {
+            "id": "CO-D07",
+            "task": "Exchange Rate feed (GBP/USD/EUR) activated from SAP TCURR",
+            "owner": "SAP Team",
+            "timing": "D-1",
+            "status": "Not Started",
+            "risk": "Medium"
+          },
+          {
+            "id": "CO-D08",
+            "task": "All 15 interface connections verified end-to-end in PROD",
+            "owner": "Integration Team",
+            "timing": "D-1",
+            "status": "Not Started",
+            "risk": "High"
+          }
+        ]
+      },
+      {
+        "track": "Track 2 \u2014 Infrastructure & Access",
+        "color": "#1d6ae5",
+        "tasks": [
+          {
+            "id": "CO-I01",
+            "task": "AIRMI mailboxes provisioned: ap.invoices@accenture.com, ap.urgent@accenture.com",
+            "owner": "IT",
+            "timing": "D-7",
+            "status": "Not Started",
+            "risk": "High"
+          },
+          {
+            "id": "CO-I02",
+            "task": "SFTP paths configured: /incoming/invoices/[company-code]/ and /incoming/mailroom/[company-code]/",
+            "owner": "IT",
+            "timing": "D-7",
+            "status": "Not Started",
+            "risk": "Medium"
+          },
+          {
+            "id": "CO-I03",
+            "task": "All 11 AP processor accounts created in SynOps with Accenture SSO",
+            "owner": "IT",
+            "timing": "D-5",
+            "status": "Not Started",
+            "risk": "High"
+          },
+          {
+            "id": "CO-I04",
+            "task": "Role assignments confirmed: 11 Agents, TL (Neville Motafram), Client SME (read-only)",
+            "owner": "IT",
+            "timing": "D-5",
+            "status": "Not Started",
+            "risk": "Medium"
+          },
+          {
+            "id": "CO-I05",
+            "task": "MFA enforced for all 11 processors \u2014 test login confirmed",
+            "owner": "IT",
+            "timing": "D-3",
+            "status": "Not Started",
+            "risk": "Medium"
+          },
+          {
+            "id": "CO-I06",
+            "task": "DKIM and SPF records published for email domain (notifications)",
+            "owner": "IT",
+            "timing": "D-3",
+            "status": "Not Started",
+            "risk": "Medium"
+          },
+          {
+            "id": "CO-I07",
+            "task": "Production environment health check \u2014 all services green",
+            "owner": "DevOps",
+            "timing": "D-1",
+            "status": "Not Started",
+            "risk": "High"
+          },
+          {
+            "id": "CO-I08",
+            "task": "SSL certificates valid and mounted. TLS 1.2+ verified",
+            "owner": "DevOps",
+            "timing": "D-1",
+            "status": "Not Started",
+            "risk": "Medium"
+          }
+        ]
+      },
+      {
+        "track": "Track 3 \u2014 Business Readiness",
+        "color": "#16a34a",
+        "tasks": [
+          {
+            "id": "CO-B01",
+            "task": "DoA (Delegation of Authority) matrix signed off by [Client Name]",
+            "owner": "Client",
+            "timing": "D-10",
+            "status": "Not Started",
+            "risk": "High"
+          },
+          {
+            "id": "CO-B02",
+            "task": "All 17 exception categories and SLA rules confirmed with Process Owner",
+            "owner": "Neville Motafram",
+            "timing": "D-7",
+            "status": "Not Started",
+            "risk": "Medium"
+          },
+          {
+            "id": "CO-B03",
+            "task": "Email templates (INV_RECV_01, INV_REJ_01 + R01-R07) reviewed and approved",
+            "owner": "Client",
+            "timing": "D-7",
+            "status": "Not Started",
+            "risk": "Medium"
+          },
+          {
+            "id": "CO-B04",
+            "task": "Vendor communication sent to 424 vendors \u2014 new invoice submission process",
+            "owner": "AP Team",
+            "timing": "D-5",
+            "status": "Not Started",
+            "risk": "High"
+          },
+          {
+            "id": "CO-B05",
+            "task": "Requestor EID directory validated \u2014 all PO requestors in Accenture Outlook",
+            "owner": "AP Team",
+            "timing": "D-3",
+            "status": "Not Started",
+            "risk": "Medium"
+          },
+          {
+            "id": "CO-B06",
+            "task": "Intercompany AP workflow (GL 210102) approved by Finance/Controllership",
+            "owner": "Finance",
+            "timing": "D-3",
+            "status": "Not Started",
+            "risk": "High"
+          },
+          {
+            "id": "CO-B07",
+            "task": "Old process (SAP MIRO manual) formally decommissioned \u2014 no parallel run",
+            "owner": "Neville Motafram",
+            "timing": "D-0",
+            "status": "Not Started",
+            "risk": "High"
+          },
+          {
+            "id": "CO-B08",
+            "task": "Hypercare war room established \u2014 daily 30-min stand-up confirmed (D+1 to D+30)",
+            "owner": "Delivery Lead",
+            "timing": "D-0",
+            "status": "Not Started",
+            "risk": "Low"
+          }
+        ]
+      },
+      {
+        "track": "Track 4 \u2014 Testing & Validation",
+        "color": "#d97706",
+        "tasks": [
+          {
+            "id": "CO-T01",
+            "task": "UAT sign-off from Neville Motafram \u2014 all 14 UAT scripts passed",
+            "owner": "Neville Motafram",
+            "timing": "D-10",
+            "status": "Not Started",
+            "risk": "High"
+          },
+          {
+            "id": "CO-T02",
+            "task": "All P1 SIT scripts passed \u2014 0 open P1 defects",
+            "owner": "QA Lead",
+            "timing": "D-7",
+            "status": "Not Started",
+            "risk": "High"
+          },
+          {
+            "id": "CO-T03",
+            "task": "All P2 SIT scripts passed or accepted with documented risk",
+            "owner": "QA Lead",
+            "timing": "D-7",
+            "status": "Not Started",
+            "risk": "Medium"
+          },
+          {
+            "id": "CO-T04",
+            "task": "Performance test: 50 concurrent invoice submissions \u2014 <2s response",
+            "owner": "Tech Lead",
+            "timing": "D-5",
+            "status": "Not Started",
+            "risk": "Medium"
+          },
+          {
+            "id": "CO-T05",
+            "task": "Reversal rate baseline measured in UAT \u2014 target <3% validated",
+            "owner": "QA Lead",
+            "timing": "D-5",
+            "status": "Not Started",
+            "risk": "High"
+          },
+          {
+            "id": "CO-T06",
+            "task": "Touchless rate validated in UAT \u2014 70-80% target demonstrated",
+            "owner": "QA Lead",
+            "timing": "D-3",
+            "status": "Not Started",
+            "risk": "High"
+          },
+          {
+            "id": "CO-T07",
+            "task": "Cutover rehearsal completed \u2014 full process run in PROD-like environment",
+            "owner": "Delivery Lead",
+            "timing": "D-2",
+            "status": "Not Started",
+            "risk": "High"
+          },
+          {
+            "id": "CO-T08",
+            "task": "Rollback plan tested and documented \u2014 trigger criteria agreed",
+            "owner": "Tech Lead",
+            "timing": "D-1",
+            "status": "Not Started",
+            "risk": "Medium"
+          }
+        ]
+      },
+      {
+        "track": "Track 5 \u2014 Go-Live & Hypercare",
+        "color": "#dc2626",
+        "tasks": [
+          {
+            "id": "CO-G01",
+            "task": "GO / NO-GO decision meeting \u2014 all tracks green required",
+            "owner": "Delivery Lead",
+            "timing": "D-0 (07:00)",
+            "status": "Not Started",
+            "risk": "High"
+          },
+          {
+            "id": "CO-G02",
+            "task": "AIRMI mailboxes switched to PROD \u2014 old AP email aliases retired",
+            "owner": "IT",
+            "timing": "D-0 (08:00)",
+            "status": "Not Started",
+            "risk": "High"
+          },
+          {
+            "id": "CO-G03",
+            "task": "First live invoice processed and posted to SAP [Company Code]",
+            "owner": "AP Team",
+            "timing": "D-0 (09:00)",
+            "status": "Not Started",
+            "risk": "High"
+          },
+          {
+            "id": "CO-G04",
+            "task": "WatchTower KPIs monitored hourly \u2014 touchless rate and reversal rate",
+            "owner": "Delivery Lead",
+            "timing": "D+0 to D+7",
+            "status": "Not Started",
+            "risk": "Medium"
+          },
+          {
+            "id": "CO-G05",
+            "task": "Daily war room stand-up 09:00 \u2014 all team leads attend",
+            "owner": "Delivery Lead",
+            "timing": "D+1 to D+30",
+            "status": "Not Started",
+            "risk": "Low"
+          },
+          {
+            "id": "CO-G06",
+            "task": "Week 1 hypercare report: volume, touchless rate, exceptions, defects",
+            "owner": "PM",
+            "timing": "D+7",
+            "status": "Not Started",
+            "risk": "Medium"
+          },
+          {
+            "id": "CO-G07",
+            "task": "Week 2 review: KPIs vs target. Adjust rules if reversal rate >3%",
+            "owner": "Neville Motafram",
+            "timing": "D+14",
+            "status": "Not Started",
+            "risk": "Medium"
+          },
+          {
+            "id": "CO-G08",
+            "task": "Hypercare exit: all KPIs in target, 0 P1 defects, Neville sign-off",
+            "owner": "Neville Motafram",
+            "timing": "D+30",
+            "status": "Not Started",
+            "risk": "High"
+          }
+        ]
+      }
+    ]
+  }
+}
